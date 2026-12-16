@@ -1,63 +1,200 @@
-# Maison — Restaurant Management System
+# MAISON
+### Restaurant Management System — v1.0.0
 
-An independently implemented educational C# Windows Forms application for small restaurants. The general concept was inspired by [Pink-Restaurant](https://github.com/Byan401/Pink-Restaurant); its source files and assets are not included. Review your institution's policy on AI assistance and disclose assistance where required.
+**Serve better. Manage smarter.**
 
-## Run on Windows
+## Project Overview
 
-1. Install Visual Studio 2022 (17.8 or later) with the **.NET desktop development** workload and .NET 8 SDK.
-2. Open `Maison.csproj` and allow NuGet package restore (`Microsoft.Data.Sqlite`).
-3. Press F5. On first launch, create your administrator username and a password of at least 10 characters. There is no shared default password.
-4. The application creates a local SQLite database at `%LOCALAPPDATA%\Maison\maison.db`. Demo dishes and tables are initialized once. Currency is TRY.
+Maison is a desktop restaurant management application developed
+using C#, Windows Forms and SQLite. It simplifies restaurant
+operations by integrating menu management, dining table management,
+order processing, staff administration and sales reporting into
+a single application.
 
-Alternatively use `dotnet restore` and `dotnet run --project Maison.csproj` on Windows with .NET 8 installed.
+Developed as a Visual Programming graduation project.
 
-## Modules
+## Key Features
 
-- Dashboard: counts, table availability and paid revenue.
-- Menu & categories: administrator CRUD, staff read access; deactivate dishes that have historical orders.
-- Dining tables: administrator CRUD and live occupancy derived from open orders.
-- Orders: multiple dishes per order, quantity checks, transactional creation, status transitions, order details.
-- Sales reports: date-filtered paid orders and best sellers, Excel-compatible CSV export. Dates refer to order creation, not the time of payment.
-- Staff accounts: administrator-only creation, role changes and deletion of unused accounts.
+- Professional dashboard with sales analytics
+- Password authentication and role-based access
+- Menu management with search and category filtering
+- Interactive dining table management
+- Point-of-sale ordering interface
+- Automatic order total calculation
+- Printable customer receipts and PDF printing
+- Sales reports and CSV export
+- Persistent SQLite database
+- Custom application branding
 
-## Database design
+## Technologies
 
-Six tables: Users, Categories, MenuItems, DiningTables, Orders, OrderItems. `Database/schema.sql` and `Database/seed.sql` are embedded and automatically run on first launch. Monetary amounts use integer minor units to avoid floating-point rounding in storage. Historical line prices are stored at order creation. Foreign keys prevent deletion of referenced records. A partial unique index prevents two open orders occupying the same table.
+| Component | Technology |
+|---|---|
+| Language | C# |
+| Framework | .NET 10 |
+| User Interface | Windows Forms |
+| Database | SQLite |
+| Database Access | Microsoft.Data.Sqlite |
+| Version Control | Git and GitHub |
+| Architecture | Object-Oriented Programming |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Administrator or Staff] --> B[Windows Forms Interface]
+    B --> C[Authentication Service]
+    B --> D[Order Service]
+    B --> E[Receipt Service]
+    B --> F[Database Access Class]
+    C --> F
+    D --> F
+    E --> F
+    F --> G[(SQLite Database)]
+```
+
+## Database Design
+
+The application uses six relational database tables.
 
 ```mermaid
 erDiagram
-  USERS ||--o{ ORDERS : creates
-  CATEGORIES ||--o{ MENUITEMS : contains
-  DININGTABLES ||--o{ ORDERS : hosts
-  ORDERS ||--o{ ORDERITEMS : includes
-  MENUITEMS ||--o{ ORDERITEMS : references
+    USERS ||--o{ ORDERS : creates
+    CATEGORIES ||--o{ MENUITEMS : contains
+    DININGTABLES ||--o{ ORDERS : hosts
+    ORDERS ||--o{ ORDERITEMS : includes
+    MENUITEMS ||--o{ ORDERITEMS : references
+
+    USERS {
+        INTEGER Id PK
+        TEXT Username
+        TEXT PasswordHash
+        TEXT Salt
+        TEXT Role
+    }
+
+    CATEGORIES {
+        INTEGER Id PK
+        TEXT Name
+    }
+
+    MENUITEMS {
+        INTEGER Id PK
+        INTEGER CategoryId FK
+        TEXT Name
+        INTEGER PriceCents
+        INTEGER Active
+    }
+
+    DININGTABLES {
+        INTEGER Id PK
+        TEXT Name
+        INTEGER Capacity
+    }
+
+    ORDERS {
+        INTEGER Id PK
+        INTEGER TableId FK
+        INTEGER UserId FK
+        TEXT CreatedAt
+        TEXT Status
+    }
+
+    ORDERITEMS {
+        INTEGER Id PK
+        INTEGER OrderId FK
+        INTEGER MenuItemId FK
+        INTEGER Quantity
+        INTEGER UnitPriceCents
+    }
 ```
 
-## Code organization
+## Application Modules
 
-- `Program.cs`: startup and login/logout lifecycle.
-- `Data.cs`: database operations, password authentication and transactional order service; models are Session and BasketLine.
-- `LoginForm.cs`: first administrator setup and sign-in.
-- `MainForm.cs`: six modules, event handlers, reusable editors and role checks.
-- `Theme.cs`: shared interface controls and colors.
+| Module | Responsibility |
+|---|---|
+| Dashboard | Operational statistics and sales analytics |
+| Menu and Categories | Menu CRUD, search and filtering |
+| Dining Tables | Seating management and availability |
+| Orders | POS, order processing and receipts |
+| Sales Reports | Revenue analysis and CSV export |
+| Staff Accounts | User administration and permissions |
 
-Passwords use PBKDF2-SHA256 with random salts. SQL input is bound through parameters. The local database is not encrypted and this is a single-workstation educational prototype, not a production POS or payment processor.
+## Security and Data Integrity
 
-## Verification status
+- PBKDF2-SHA256 password hashing with random salts
+- Parameterized SQL queries
+- Administrator and staff permissions
+- Primary and foreign key constraints
+- Input validation and exception handling
+- Database transactions for order creation
+- Integer monetary storage to reduce rounding errors
 
-The SQLite schema and representative CRUD and reporting statements were tested independently using Python SQLite. The Windows Forms application has not yet been compiled or run on Windows. Follow the manual test checklist before presentation or submission.
+## Project Structure
 
-## Publishing
-
-Create an empty GitHub repository named `Maison-Restaurant-Management`. From the extracted project folder, run:
-
-```bash
-git init
-git add .
-git commit -m "Initial Maison desktop application"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/Maison-Restaurant-Management.git
-git push -u origin main
+```text
+Maison-Restaurant-Management/
+    Database/
+        schema.sql
+        seed.sql
+    Data.cs
+    LoginForm.cs
+    MainForm.cs
+    ReceiptService.cs
+    Program.cs
+    Theme.cs
+    Maison.csproj
+    Maison.ico
+    README.md
+    TEST-CHECKLIST.md
+    .gitignore
 ```
 
-Replace YOUR_USERNAME with your GitHub username. Do not commit database files or credentials. Add your team's details and an appropriate license only after deciding ownership and institutional requirements.
+## Installation and Usage
+
+Requirements:
+
+- Windows
+- .NET 10 SDK for development
+- .NET 10 Desktop Runtime for the framework-dependent release
+
+Run from Command Prompt:
+
+```cmd
+dotnet restore
+dotnet build -c Release
+dotnet run -c Release
+```
+
+On first launch, create an administrator account using a
+username of 3–40 characters and a password of at least
+10 characters.
+
+The SQLite database is initialized automatically and stored
+locally in the user's application data directory.
+
+## Testing
+
+Manual testing covers authentication, CRUD operations,
+order processing, receipt generation, reporting,
+user permissions and database persistence.
+
+## Limitations
+
+Maison is an educational, single-workstation restaurant
+management prototype. It does not process real bank card
+payments or produce certified fiscal invoices. The local
+SQLite database is not encrypted.
+
+## Acknowledgments
+
+The restaurant management concept was inspired by
+[Pink-Restaurant](https://github.com/Byan401/Pink-Restaurant).
+
+Maison was implemented with AI-assisted development,
+with its own interface, database structure and application
+functionality.
+
+## Version
+
+Version 1.0.0
