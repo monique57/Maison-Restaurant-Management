@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Maison</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Maison.ico</ApplicationIcon>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Description>Restaurant operations and point of sale</Description>
+    <AssemblyTitle>Maison Restaurant Management</AssemblyTitle>
+    <Product>Maison Restaurant Management System</Product>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <EmbeddedResource Include="Database/*.sql" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+  </ItemGroup>
+</Project>

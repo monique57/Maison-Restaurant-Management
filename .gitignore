@@ -1,0 +1,38 @@
+# Build files
+bin/
+obj/
+publish/
+.vs/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite*
+
+# User settings
+*.user
+*.suo
+
+# Temporary files
+*.backup
+*.bak
+*.tmp
+*.log
+
+# Credentials
+.env
+.env.*
+secrets.json
+appsettings.Local.json
+
+# Generated reports
+*.csv
+*.pdf
+
+# Windows files
+Thumbs.db
+Desktop.ini
