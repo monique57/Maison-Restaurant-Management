@@ -1,5 +1,5 @@
-# MAISON
-### Restaurant Management System — v1.0.0
+﻿# MAISON
+### Restaurant Management System â€” v1.0.0
 
 **Serve better. Manage smarter.**
 
@@ -167,7 +167,7 @@ dotnet run -c Release
 ```
 
 On first launch, create an administrator account using a
-username of 3–40 characters and a password of at least
+username of 3â€“40 characters and a password of at least
 10 characters.
 
 The SQLite database is initialized automatically and stored
@@ -198,3 +198,13 @@ functionality.
 ## Version
 
 Version 1.0.0
+
+<!-- MAISON-TEAM-START -->
+## Project Team
+
+- ABDUL SAMAD HAFIZI
+- Areej Asif
+- Mary-Monique .C. Igboekwu
+
+Visual Programming Final Project, 2026-2027
+<!-- MAISON-TEAM-END -->
